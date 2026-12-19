@@ -91,7 +91,7 @@ Responde ÚNICAMENTE con un JSON válido, sin markdown, sin backticks, sin texto
       },
       body: JSON.stringify({
         model: 'claude-sonnet-5-5',
-        max_tokens: 1500,
+        max_tokens: 4000,
         messages: [{ role: 'user', content: userContent }]
       })
     });
@@ -103,7 +103,7 @@ Responde ÚNICAMENTE con un JSON válido, sin markdown, sin backticks, sin texto
     }
 
     const text = data.content.map(i => i.text || '').join('');
-    const clean = text.replace(/```json|```/g, '').trim();
+    const clean = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
     const parsed = JSON.parse(clean);
 
     return res.status(200).json({ ...parsed, remaining: rate.remaining });
